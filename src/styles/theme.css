@@ -1,0 +1,68 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-logo: 'Righteous', sans-serif;
+  --font-size: 16px;
+  --background: #FAF8F5;
+  --foreground: #2D2820;
+  --card: #FFFFFF;
+  --card-foreground: #2D2820;
+  --popover: #FFFFFF;
+  --popover-foreground: #2D2820;
+  --primary: #8B2942;
+  --primary-foreground: #FAF8F5;
+  --secondary: #7A8450;
+  --secondary-foreground: #FAF8F5;
+  --muted: #E8E5DF;
+  --muted-foreground: #6B6458;
+  --accent: #6B1E3A;
+  --accent-foreground: #FAF8F5;
+  --destructive: #C84848;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(45, 40, 32, 0.12);
+  --input: transparent;
+  --input-background: #FFFFFF;
+  --ring: #8B2942;
+  --radius: 0.5rem;
+  accent-color: var(--primary);
+}
+
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    font-size: var(--font-size);
+  }
+  /* Чекбоксы, радио, слайдер — цвета сайта вместо стандартного фиолетового */
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    accent-color: var(--primary);
+  }
+}
